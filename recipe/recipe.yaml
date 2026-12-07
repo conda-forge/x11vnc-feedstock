@@ -26,9 +26,9 @@ build:
         - export CFLAGS="${CFLAGS} -std=gnu17 -Wno-implicit-function-declaration -Wno-int-conversion"
     - autoreconf -fiv
     - if: linux
-      then: ./configure --prefix=${PREFIX} --without-avahi --with-drm
+      then: ./configure --prefix=${PREFIX} --build=${BUILD} --host=${HOST} --without-avahi --with-drm
       # Without X, x11vnc shares the macOS display through its native mode.
-      else: ./configure --prefix=${PREFIX} --without-avahi --without-x
+      else: ./configure --prefix=${PREFIX} --build=${BUILD} --host=${HOST} --without-avahi --without-x
     - make -j${CPU_COUNT}
     - make install
 
